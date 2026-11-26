@@ -22,6 +22,16 @@ export default function AuthForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     resetFeedback();
+
+    if (username.trim().length < 3) {
+      setError('El usuario debe tener al menos 3 caracteres.');
+      return;
+    }
+    if (password.length < 6) {
+      setError('La contraseña debe tener al menos 6 caracteres.');
+      return;
+    }
+
     setLoading(true);
 
     try {
